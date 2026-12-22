@@ -14,8 +14,6 @@ jobs:
 
       - name: Unzip project
         run: |
-          echo "Files in repo:"
-          ls -la
           ZIP_FILE=$(ls *.zip | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
             echo "ERROR: No .zip file found in repo!"
@@ -36,11 +34,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install & Build Web App
+      - name: Fix Vite Types & Build Web App
         working-directory: app
         run: |
+          echo '/// <reference types="vite/client" />' > src/vite-env.d.ts
           npm install --no-audit --no-fund
-          npm run build
+          npx vite build
 
       - name: Setup Capacitor Android
         working-directory: app
